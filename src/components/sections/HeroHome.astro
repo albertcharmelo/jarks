@@ -1,0 +1,134 @@
+---
+import ScrollIndicator from '../ui/ScrollIndicator.astro';
+---
+
+<section id="hero" class="relative h-screen flex items-end" style="z-index: 1;">
+  <div class="container relative" style="padding-bottom: 120px;">
+    <!-- Hero content -->
+    <div style="max-width: 700px;">
+      <!-- Headline -->
+      <h1
+        class="hero-headline"
+        style="font-family: var(--font-heading); font-size: var(--text-display); font-weight: 700; color: var(--color-bone); line-height: 1.05; overflow: hidden;"
+      >
+        <span class="hero-word inline-block">Where&nbsp;</span>
+        <span class="hero-word inline-block">Technology&nbsp;</span>
+        <span class="hero-word inline-block">Stands&nbsp;</span>
+        <span class="hero-word inline-block">Guard</span>
+      </h1>
+
+      <!-- Subheadline -->
+      <p
+        class="hero-sub"
+        style="font-family: var(--font-body); font-size: 1.25rem; color: #C8C8C8; max-width: 540px; margin-top: 1.5rem; opacity: 0;"
+      >
+        Integrated security systems designed, installed, and monitored by JARKS.
+        From cameras to access control, every point of entry is accounted for.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div style="display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;">
+        <a href="/solutions" class="btn btn-primary btn-primary-lg hero-cta" style="opacity: 0;">
+          Explore Solutions
+        </a>
+        <a href="/projects" class="btn btn-secondary hero-cta" style="opacity: 0;">
+          View Projects
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom-left label -->
+    <span
+      class="hero-label mono-label"
+      style="position: absolute; bottom: 2rem; left: var(--space-20); opacity: 0;"
+    >
+      // SECURITY SYSTEMS
+    </span>
+
+    <!-- Bottom-right scroll indicator -->
+    <div style="position: absolute; bottom: 0; right: var(--space-20);">
+      <ScrollIndicator />
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+
+  function animateHero() {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const heroWords = document.querySelectorAll('.hero-word');
+    const heroSub = document.querySelector('.hero-sub');
+    const heroCtas = document.querySelectorAll('.hero-cta');
+    const heroLabel = document.querySelector('.hero-label');
+
+    if (prefersReducedMotion) {
+      // Skip animations — just make everything visible
+      heroWords.forEach((el) => {
+        (el as HTMLElement).style.opacity = '1';
+        (el as HTMLElement).style.transform = 'none';
+      });
+      if (heroSub) (heroSub as HTMLElement).style.opacity = '1';
+      heroCtas.forEach((el) => {
+        (el as HTMLElement).style.opacity = '1';
+      });
+      if (heroLabel) (heroLabel as HTMLElement).style.opacity = '0.3';
+      return;
+    }
+
+    const tl = gsap.timeline({ delay: 6.8 });
+
+    // 1. Hero words — stagger in
+    tl.from(heroWords, {
+      opacity: 0,
+      y: 40,
+      duration: 0.6,
+      stagger: 0.08,
+      ease: 'power3.out',
+    });
+
+    // 2. Subheadline — fade up
+    tl.to(
+      heroSub,
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        ease: 'power3.out',
+      },
+      '-=0.3'
+    );
+
+    // 3. CTA buttons — fade up stagger
+    tl.to(
+      heroCtas,
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.5,
+        stagger: 0.1,
+        ease: 'power3.out',
+      },
+      '-=0.3'
+    );
+
+    // 4. Hero label — fade in last
+    tl.to(
+      heroLabel,
+      {
+        opacity: 0.3,
+        duration: 0.6,
+        ease: 'power2.out',
+      },
+      '-=0.2'
+    );
+  }
+
+  // Run on DOMContentLoaded
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', animateHero);
+  } else {
+    animateHero();
+  }
+</script>

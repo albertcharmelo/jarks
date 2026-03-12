@@ -1,0 +1,58 @@
+---
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="marquee-wrapper">
+  <div class="marquee-track">
+    {/* First copy */}
+    {items.map((item) => (
+      <span class="marquee-item">
+        <span class="marquee-text">{item}</span>
+        <svg class="marquee-separator" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 1L10.5 6.5L16 8L10.5 9.5L8 15L5.5 9.5L0 8L5.5 6.5L8 1Z" fill="#E6170F" />
+        </svg>
+      </span>
+    ))}
+    {/* Second copy for seamless loop */}
+    {items.map((item) => (
+      <span class="marquee-item">
+        <span class="marquee-text">{item}</span>
+        <svg class="marquee-separator" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 1L10.5 6.5L16 8L10.5 9.5L8 15L5.5 9.5L0 8L5.5 6.5L8 1Z" fill="#E6170F" />
+        </svg>
+      </span>
+    ))}
+  </div>
+</div>
+
+<style>
+  .marquee-wrapper {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 1.5rem;
+  }
+
+  .marquee-text {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--color-graphite);
+    text-transform: uppercase;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+
+  .marquee-separator {
+    flex-shrink: 0;
+  }
+</style>

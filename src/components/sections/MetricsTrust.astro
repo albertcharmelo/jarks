@@ -1,0 +1,180 @@
+---
+import Marquee from '../ui/Marquee.astro';
+
+const metrics = [
+  { value: '350+', target: 350, suffix: '+', label: 'Secured Properties' },
+  { value: '99.7%', target: 99.7, suffix: '%', label: 'System Uptime' },
+  { value: '< 4min', target: 4, prefix: '< ', suffix: 'min', label: 'Average Response' },
+  { value: '12+', target: 12, suffix: '+', label: 'Years Active' },
+];
+
+const marqueeItems = [
+  'SECURITY SYSTEMS',
+  'SURVEILLANCE',
+  'ACCESS CONTROL',
+  'AUTOMATION',
+  'PERIMETER DEFENSE',
+  'SMART LIGHTING',
+  'MONITORING',
+];
+---
+
+<section class="metrics-trust-section relative py-20 bg-scanlines" style="background-color: #000000;">
+  <div class="container">
+    <div class="metrics-band">
+      {metrics.map((metric, i) => (
+        <div class="trust-metric">
+          <span
+            class="trust-metric-number trust-counter"
+            data-target={String(metric.target)}
+            data-prefix={metric.prefix || ''}
+            data-suffix={metric.suffix || ''}
+          >
+            {metric.value}
+          </span>
+          <span class="trust-metric-label">{metric.label}</span>
+          {i < metrics.length - 1 && <div class="trust-metric-divider"></div>}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div style="margin-top: 64px; position: relative; z-index: 2;">
+    <Marquee items={marqueeItems} />
+  </div>
+</section>
+
+<style>
+  .metrics-trust-section {
+    z-index: 1;
+  }
+
+  .metrics-band {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .trust-metric {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 clamp(16px, 4vw, 48px);
+    position: relative;
+    opacity: 0;
+  }
+
+  .trust-metric-divider {
+    position: absolute;
+    right: 0;
+    top: 10%;
+    height: 80%;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .trust-metric-number {
+    font-family: var(--font-mono);
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 500;
+    color: #F9F8F6;
+    line-height: 1.1;
+  }
+
+  .trust-metric-label {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: #C8C8C8;
+    margin-top: 8px;
+  }
+
+  /* Responsive: 2x2 grid on mobile */
+  @media (max-width: 767px) {
+    .metrics-band {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    .trust-metric {
+      padding: 0;
+    }
+
+    .trust-metric-divider {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function animateMetricsTrust() {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const trustMetrics = document.querySelectorAll('.trust-metric');
+    const trustCounters = document.querySelectorAll('.trust-counter');
+
+    if (prefersReducedMotion) {
+      trustMetrics.forEach((el) => {
+        (el as HTMLElement).style.opacity = '1';
+      });
+      return;
+    }
+
+    // Fade in metrics
+    gsap.fromTo(
+      trustMetrics,
+      { opacity: 0, y: 30 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        stagger: 0.15,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: trustMetrics[0],
+          start: 'top 80%',
+        },
+      }
+    );
+
+    // Counter animation
+    trustCounters.forEach((counter) => {
+      const el = counter as HTMLElement;
+      const target = parseFloat(el.dataset.target || '0');
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const isDecimal = target % 1 !== 0;
+
+      const obj = { val: 0 };
+
+      gsap.to(obj, {
+        val: target,
+        duration: 2,
+        ease: 'power2.out',
+        snap: isDecimal ? { val: 0.1 } : { val: 1 },
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 80%',
+        },
+        onUpdate: () => {
+          el.textContent = prefix + (isDecimal ? obj.val.toFixed(1) : Math.round(obj.val).toString()) + suffix;
+        },
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', animateMetricsTrust);
+  } else {
+    animateMetricsTrust();
+  }
+</script>

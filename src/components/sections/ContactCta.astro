@@ -1,0 +1,194 @@
+<section class="section-padding relative text-center" id="contact-cta">
+  <!-- Radial red glow at top -->
+  <div class="cta-glow" aria-hidden="true"></div>
+
+  <div class="container" style="max-width: 720px; margin: 0 auto; position: relative; z-index: 1;">
+    <h2 class="cta-headline">
+      <span class="cta-word">Your&nbsp;</span>
+      <span class="cta-word">Perimeter.&nbsp;</span>
+      <span class="cta-word">Our&nbsp;</span>
+      <span class="cta-word">Watch.</span>
+    </h2>
+
+    <p class="cta-sub">
+      Tell us what you need to protect. We will design the system to do it.
+    </p>
+
+    <div class="cta-button-wrap">
+      <a href="#" class="btn btn-primary btn-primary-lg cta-btn">
+        Start a Consultation
+      </a>
+      <div class="cta-btn-glow" aria-hidden="true"></div>
+    </div>
+
+    <p class="cta-phone">
+      Or call us directly: +592 XXX XXXX
+    </p>
+  </div>
+</section>
+
+<style>
+  .cta-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: radial-gradient(circle at 50% 0%, rgba(230, 23, 15, 0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .cta-headline {
+    font-family: var(--font-heading);
+    font-size: var(--text-h1);
+    color: #F9F8F6;
+    line-height: 1.1;
+    overflow: hidden;
+  }
+
+  .cta-word {
+    display: inline-block;
+  }
+
+  .cta-sub {
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    color: #C8C8C8;
+    margin-top: 24px;
+    line-height: 1.6;
+    opacity: 0;
+  }
+
+  .cta-button-wrap {
+    position: relative;
+    display: inline-block;
+    margin-top: 40px;
+  }
+
+  .cta-btn {
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  .cta-btn-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-md);
+    background: rgba(230, 23, 15, 0.35);
+    filter: blur(24px);
+    animation: cta-pulse 3s ease-in-out infinite;
+    z-index: 0;
+  }
+
+  @keyframes cta-pulse {
+    0%, 100% {
+      opacity: 0.4;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: translate(-50%, -50%) scale(1.3);
+    }
+  }
+
+  .cta-phone {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 24px;
+    opacity: 0;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function animateContactCta() {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const words = document.querySelectorAll('.cta-word');
+    const sub = document.querySelector('.cta-sub') as HTMLElement;
+    const btn = document.querySelector('.cta-btn') as HTMLElement;
+    const phone = document.querySelector('.cta-phone') as HTMLElement;
+
+    if (prefersReducedMotion) {
+      words.forEach((el) => {
+        (el as HTMLElement).style.opacity = '1';
+      });
+      if (sub) sub.style.opacity = '1';
+      if (btn) {
+        btn.style.opacity = '1';
+        btn.style.transform = 'none';
+      }
+      if (phone) phone.style.opacity = '1';
+      return;
+    }
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#contact-cta',
+        start: 'top 70%',
+      },
+    });
+
+    // Headline word reveal
+    tl.from(words, {
+      opacity: 0,
+      y: 40,
+      duration: 0.6,
+      stagger: 0.08,
+      ease: 'power3.out',
+    });
+
+    // Sub fade-up
+    tl.to(
+      sub,
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        ease: 'power3.out',
+      },
+      '-=0.3'
+    );
+
+    // Button scale-up
+    tl.to(
+      btn,
+      {
+        opacity: 1,
+        scale: 1,
+        duration: 0.5,
+        ease: 'back.out(1.7)',
+      },
+      '-=0.2'
+    );
+
+    // Phone fade in
+    tl.to(
+      phone,
+      {
+        opacity: 1,
+        duration: 0.5,
+        ease: 'power2.out',
+      },
+      '-=0.2'
+    );
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', animateContactCta);
+  } else {
+    animateContactCta();
+  }
+</script>

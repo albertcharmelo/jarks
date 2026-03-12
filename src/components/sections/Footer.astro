@@ -1,0 +1,126 @@
+---
+const currentYear = new Date().getFullYear();
+
+const services = [
+  { label: 'Surveillance & CCTV', href: '/services/surveillance' },
+  { label: 'Access Control', href: '/services/access-control' },
+  { label: 'Gates & Barriers', href: '/services/gates-barriers' },
+  { label: 'Smart Automation', href: '/services/smart-automation' },
+  { label: 'Security Lighting', href: '/services/security-lighting' },
+  { label: 'Monitoring & Response', href: '/services/monitoring-response' },
+];
+
+const company = [
+  { label: 'About', href: '/about' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Guyana Market', href: '/guyana-market' },
+  { label: 'Contact', href: '/contact' },
+  { label: 'Careers', href: '/careers' },
+];
+---
+
+<footer class="bg-[#000000]" style="padding-top: clamp(80px, 12vw, 160px); padding-bottom: 40px;">
+  <div class="container">
+    <!-- Grid -->
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+
+      <!-- Column 1: Brand -->
+      <div>
+        <a href="/" class="inline-block text-2xl font-bold tracking-tight text-bone" style="font-family: var(--font-heading);">
+          JARKS
+        </a>
+        <p class="mt-4 max-w-[280px] text-[0.875rem] leading-relaxed text-silver" style="font-family: var(--font-body);">
+          Integrated security systems designed, installed, and monitored across Guyana. Protection you can trust.
+        </p>
+        <!-- Social icons placeholder -->
+        <div class="mt-6 flex gap-3">
+          <div class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] transition-colors duration-300 hover:border-red/20 hover:text-red">
+            <span class="sr-only">Facebook</span>
+          </div>
+          <div class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] transition-colors duration-300 hover:border-red/20 hover:text-red">
+            <span class="sr-only">Instagram</span>
+          </div>
+          <div class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] transition-colors duration-300 hover:border-red/20 hover:text-red">
+            <span class="sr-only">LinkedIn</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2: Services -->
+      <div>
+        <h3 class="mb-5 text-[1rem] font-semibold tracking-tight text-bone" style="font-family: var(--font-heading);">
+          Services
+        </h3>
+        <ul class="flex flex-col gap-3">
+          {services.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-[0.875rem] text-silver transition-colors duration-300 hover:text-bone"
+                style="font-family: var(--font-body);"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Column 3: Company -->
+      <div>
+        <h3 class="mb-5 text-[1rem] font-semibold tracking-tight text-bone" style="font-family: var(--font-heading);">
+          Company
+        </h3>
+        <ul class="flex flex-col gap-3">
+          {company.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-[0.875rem] text-silver transition-colors duration-300 hover:text-bone"
+                style="font-family: var(--font-body);"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Column 4: Contact -->
+      <div>
+        <h3 class="mb-5 text-[1rem] font-semibold tracking-tight text-bone" style="font-family: var(--font-heading);">
+          Contact
+        </h3>
+        <ul class="flex flex-col gap-3">
+          <li>
+            <span class="block text-[0.875rem] text-silver" style="font-family: var(--font-body);">
+              Phone: +592 XXX XXXX
+            </span>
+          </li>
+          <li>
+            <a
+              href="mailto:info@jarks.gy"
+              class="text-[0.875rem] text-silver transition-colors duration-300 hover:text-bone"
+              style="font-family: var(--font-body);"
+            >
+              Email: info@jarks.gy
+            </a>
+          </li>
+          <li>
+            <span class="block text-[0.875rem] text-silver" style="font-family: var(--font-body);">
+              Address: Georgetown, Guyana
+            </span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Copyright bar -->
+    <div class="mt-16 border-t border-white/[0.08] pt-6">
+      <p class="text-[0.875rem] text-silver" style="font-family: var(--font-body);">
+        &copy; {currentYear} JARKS Security Systems. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>

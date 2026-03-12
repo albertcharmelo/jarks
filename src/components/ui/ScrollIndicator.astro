@@ -1,0 +1,45 @@
+---
+---
+
+<div class="scroll-indicator">
+  <div class="scroll-indicator__dot"></div>
+  <span class="scroll-indicator__text">Scroll</span>
+</div>
+
+<style>
+  @keyframes scroll-bounce {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(6px);
+    }
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .scroll-indicator__dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    animation: scroll-bounce 2s ease-in-out infinite;
+  }
+
+  .scroll-indicator__text {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    writing-mode: vertical-rl;
+  }
+</style>

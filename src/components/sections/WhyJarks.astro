@@ -1,0 +1,256 @@
+---
+import SectionLabel from '../ui/SectionLabel.astro';
+
+const metrics = [
+  { value: '350+', target: 350, suffix: '+', label: 'Secured Properties', description: 'Residential, commercial, and industrial sites across the region.' },
+  { value: '99.7%', target: 99.7, suffix: '%', label: 'System Uptime', description: 'Redundant infrastructure ensures your security never sleeps.' },
+  { value: '< 4min', target: 4, prefix: '< ', suffix: 'min', label: 'Average Response Time', description: 'From alert to on-site verification, measured and optimized.' },
+  { value: '12+', target: 12, suffix: '+', label: 'Years of Operations', description: 'A decade of engineering, installation, and service excellence.' },
+];
+---
+
+<section class="section-padding relative" id="why-jarks">
+  <div class="container">
+    <div class="why-jarks-layout">
+      <!-- Left column: metrics -->
+      <div class="why-jarks-left">
+        <SectionLabel text="WHY JARKS" />
+        <h2 class="why-jarks-headline">
+          Precision Is Not Optional. It Is the Standard.
+        </h2>
+
+        <div class="metrics-list">
+          {metrics.map((metric) => (
+            <div class="metric-row">
+              <div class="metric-number counter-value"
+                data-target={String(metric.target)}
+                data-prefix={metric.prefix || ''}
+                data-suffix={metric.suffix || ''}
+              >
+                {metric.value}
+              </div>
+              <div class="metric-label">{metric.label}</div>
+              <div class="metric-description">{metric.description}</div>
+              <div class="metric-divider"></div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right column: image -->
+      <div class="why-jarks-right">
+        <div class="why-jarks-image-wrap">
+          <img
+            class="why-jarks-image"
+            src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=800&h=1000&q=80"
+            alt="Security infrastructure in operation"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .why-jarks-layout {
+    display: grid;
+    grid-template-columns: 5fr 1fr 5fr;
+    align-items: start;
+  }
+
+  .why-jarks-left {
+    grid-column: 1 / 2;
+  }
+
+  .why-jarks-right {
+    grid-column: 3 / 4;
+  }
+
+  .why-jarks-headline {
+    font-family: var(--font-heading);
+    font-size: var(--text-h2);
+    color: var(--color-bone);
+    margin-top: 20px;
+    margin-bottom: 48px;
+  }
+
+  .metrics-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .metric-row {
+    padding: 24px 0;
+    opacity: 0;
+  }
+
+  .metric-number {
+    font-family: var(--font-mono);
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 500;
+    color: #E6170F;
+    line-height: 1.1;
+  }
+
+  .metric-label {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    color: var(--color-bone);
+    margin-top: 4px;
+  }
+
+  .metric-description {
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    color: #C8C8C8;
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  .metric-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    margin-top: 24px;
+  }
+
+  .why-jarks-image-wrap {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .why-jarks-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    clip-path: inset(0 100% 0 0);
+  }
+
+  /* Responsive: mobile stacking */
+  @media (max-width: 1023px) {
+    .why-jarks-layout {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    .why-jarks-left {
+      grid-column: 1;
+      order: 2;
+    }
+
+    .why-jarks-right {
+      grid-column: 1;
+      order: 1;
+    }
+
+    .metrics-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .metric-row {
+      padding: 16px 0;
+    }
+
+    .metric-divider {
+      display: none;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .metrics-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function animateWhyJarks() {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const image = document.querySelector('.why-jarks-image') as HTMLElement;
+    const metricRows = document.querySelectorAll('.metric-row');
+    const counters = document.querySelectorAll('.counter-value');
+
+    if (prefersReducedMotion) {
+      if (image) image.style.clipPath = 'inset(0)';
+      metricRows.forEach((el) => {
+        (el as HTMLElement).style.opacity = '1';
+      });
+      return;
+    }
+
+    // Image clip-path reveal
+    if (image) {
+      gsap.to(image, {
+        clipPath: 'inset(0 0% 0 0)',
+        ease: 'power2.inOut',
+        scrollTrigger: {
+          trigger: image,
+          start: 'top 80%',
+          end: 'bottom 40%',
+          scrub: true,
+        },
+      });
+    }
+
+    // Counter animation
+    counters.forEach((counter) => {
+      const el = counter as HTMLElement;
+      const target = parseFloat(el.dataset.target || '0');
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const isDecimal = target % 1 !== 0;
+
+      const obj = { val: 0 };
+
+      gsap.to(obj, {
+        val: target,
+        duration: 2,
+        ease: 'power2.out',
+        snap: isDecimal ? { val: 0.1 } : { val: 1 },
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 80%',
+        },
+        onUpdate: () => {
+          el.textContent = prefix + (isDecimal ? obj.val.toFixed(1) : Math.round(obj.val).toString()) + suffix;
+        },
+      });
+    });
+
+    // Metric rows stagger fade-up
+    gsap.fromTo(
+      metricRows,
+      { opacity: 0, y: 40 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        stagger: 0.15,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: metricRows[0],
+          start: 'top 80%',
+        },
+      }
+    );
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', animateWhyJarks);
+  } else {
+    animateWhyJarks();
+  }
+</script>
